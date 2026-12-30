@@ -6,15 +6,29 @@
 - 项目不用手写：**扫描一个目录**，自动认出里面的项目、端口、启动命令和 Java / Node 版本
 - 你的项目清单只存在本机 `~/.config/tongyun-dev/projects.toml`，不进仓库
 
+![tongyun-dev v0.2.1：演示项目 notes-api 已就绪，下方是实时日志](docs/images/tongyun-dev-v0.2.1.png)
+
+## 下载安装
+
+当前可下载版本是 [v0.2.1](https://github.com/dangzhuotong/tongyun-dev/releases/latest)，在 Releases 里按系统选安装包：
+
+| 系统 | 安装包 |
+| --- | --- |
+| Windows | [`tongyun-dev_0.2.1_x64-setup.exe`](https://github.com/dangzhuotong/tongyun-dev/releases/download/v0.2.1/tongyun-dev_0.2.1_x64-setup.exe)（推荐），或 [`tongyun-dev_0.2.1_x64_en-US.msi`](https://github.com/dangzhuotong/tongyun-dev/releases/download/v0.2.1/tongyun-dev_0.2.1_x64_en-US.msi) |
+| macOS | [`tongyun-dev_0.2.1_universal.dmg`](https://github.com/dangzhuotong/tongyun-dev/releases/download/v0.2.1/tongyun-dev_0.2.1_universal.dmg)，支持 Apple Silicon 与 Intel |
+| Linux | [`tongyun-dev_0.2.1_amd64.AppImage`](https://github.com/dangzhuotong/tongyun-dev/releases/download/v0.2.1/tongyun-dev_0.2.1_amd64.AppImage) 或 [`tongyun-dev_0.2.1_amd64.deb`](https://github.com/dangzhuotong/tongyun-dev/releases/download/v0.2.1/tongyun-dev_0.2.1_amd64.deb) |
+
+v0.2.1 之后合进 main 的改动，例如桌面 App 启动时自带本机 Agent HTTP 服务，还不在这个安装包里。下文如果写到这些改动，以源码为准，要等下一次发版才会进安装包。
+
 ## 三个入口，一个 core
 
 | 入口 | 怎么开 | 适合 |
 | --- | --- | --- |
 | 桌面 App | `apps/desktop`（Tauri 2），启动即带 Agent HTTP（:9099） | 常驻窗口，跟日志，开 App 即带与 tongyun-dev ui 同等 Agent HTTP API（占用顺延，退出关掉），无需另起 CLI |
-
-> **桌面 App 自带 Agent HTTP**：启动桌面 App 时自动绑定并运行 Agent HTTP 服务（默认 `http://127.0.0.1:9099`，若被占用则顺延尝试后续端口，底部状态栏与「关于」窗口可见实际端口；App 退出时服务自动关闭无残留）。Agent 可直接调用其 HTTP API 进行项目管理，无需额外执行 CLI 另起服务。
 | 网页控制台 | `tongyun-dev`（无参数）或 `tongyun-dev ui`，默认 `http://127.0.0.1:9099` | 浏览器里点 |
 | CLI | `tongyun-dev <命令>`，`--json` 给 Agent | 终端、脚本、AI |
+
+> **桌面 App 自带 Agent HTTP**：启动桌面 App 时自动绑定并运行 Agent HTTP 服务（默认 `http://127.0.0.1:9099`，若被占用则顺延尝试后续端口，底部状态栏与「关于」窗口可见实际端口；App 退出时服务自动关闭无残留）。Agent 可直接调用其 HTTP API 进行项目管理，无需额外执行 CLI 另起服务。
 
 ## 快速开始
 

@@ -18,7 +18,7 @@
 | macOS | [`tongyun-dev_0.2.1_universal.dmg`](https://github.com/dangzhuotong/tongyun-dev/releases/download/v0.2.1/tongyun-dev_0.2.1_universal.dmg)，支持 Apple Silicon 与 Intel |
 | Linux | [`tongyun-dev_0.2.1_amd64.AppImage`](https://github.com/dangzhuotong/tongyun-dev/releases/download/v0.2.1/tongyun-dev_0.2.1_amd64.AppImage) 或 [`tongyun-dev_0.2.1_amd64.deb`](https://github.com/dangzhuotong/tongyun-dev/releases/download/v0.2.1/tongyun-dev_0.2.1_amd64.deb) |
 
-v0.2.1 之后合进 main 的改动，例如桌面 App 启动时自带本机 Agent HTTP 服务，还不在这个安装包里。下文如果写到这些改动，以源码为准，要等下一次发版才会进安装包。
+桌面 App 启动时自动开启的本机 Agent HTTP 服务目前需要从源码构建，v0.2.1 安装包还不包含。
 
 ## 三个入口，一个 core
 
